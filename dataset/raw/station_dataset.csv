@@ -1,0 +1,27 @@
+﻿station_id,station_name,station_state,station_lat,station_lng,is_border_station
+STN006,Petronas Johor Bahru,Johor,1.4927,103.7414,FALSE
+STN017,Shell Kangar,Perlis,6.4435,100.1986,FALSE
+STN019,Shell Cyberjaya,Selangor,2.9213,101.6559,FALSE
+STN010,Shell Kuching,Sarawak,1.5535,110.3593,FALSE
+STN016,BHPetrol Kuala Terengganu,Terengganu,5.3296,103.137,FALSE
+STN001,Shell Bukit Jalil,Kuala Lumpur,3.056,101.6942,FALSE
+STN005,Shell Petaling Jaya,Selangor,3.1073,101.6067,FALSE
+STN012,Shell Melaka,Melaka,2.1896,102.2501,FALSE
+STN007,Shell Penang Georgetown,Penang,5.4141,100.3288,FALSE
+STN015,Petronas Alor Setar,Kedah,6.1256,100.3673,FALSE
+STN020,Petronas Ampang,Selangor,3.1481,101.75,FALSE
+STN013,Petronas Kuantan,Pahang,3.8077,103.326,FALSE
+STN008,Petronas Ipoh,Perak,4.5975,101.0901,FALSE
+STN018,Petronas Putrajaya,Putrajaya,2.9264,101.6964,FALSE
+STN014,Shell Kota Bharu,Kelantan,6.1254,102.2386,FALSE
+STN011,Petronas Seremban,Negeri Sembilan,2.7258,101.9424,FALSE
+STN009,BHPetrol Kota Kinabalu,Sabah,5.9804,116.0735,FALSE
+STN003,BHPetrol Subang Jaya,Selangor,3.0543,101.5863,FALSE
+STN004,Caltex Shah Alam,Selangor,3.0733,101.5185,FALSE
+STN002,Petronas Cheras,Kuala Lumpur,3.0838,101.7362,FALSE
+STN_B03,BHPetrol Rantau Panjang,Kelantan,5.9975,101.9719,TRUE
+STN_B05,Petronas Tanjung Kupang,Johor,1.3667,103.5167,TRUE
+STN_B04,Shell Johor Causeway,Johor,1.4569,103.7641,TRUE
+STN_B02,Petronas Padang Besar,Perlis,6.6563,100.1374,TRUE
+STN_B01,Shell Bukit Kayu Hitam,Kedah,6.5317,100.4418,TRUE
+STN_C01,Mydin Station Gombak,Selangor,3.2481,101.68,FALSE
