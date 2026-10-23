@@ -1,0 +1,12 @@
+{
+  "model_prefix": "lof",
+  "threshold_raw": 1.301580786705017,
+  "anomaly_rate": 0.01,
+  "hyperparameters": {
+    "n_neighbors": 275,
+    "metric": "cosine",
+    "p": 1,
+    "novelty": true,
+    "contamination": 0.01
+  }
+}
