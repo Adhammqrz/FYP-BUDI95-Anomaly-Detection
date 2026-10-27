@@ -92,7 +92,8 @@
   ],
   "split_date": "2026-04-01",
   "anomaly_rate": 0.01,
-  "if_threshold_raw": 0.5196884593393605,
+  "train_threshold_raw": 0.5900253305770675,
+  "eval_threshold_raw": 0.6246695878618903,
   "random_state": 42,
   "sklearn_version": "1.9.1"
 }
