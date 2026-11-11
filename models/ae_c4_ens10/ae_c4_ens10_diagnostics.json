@@ -1,0 +1,53 @@
+{
+  "single_seed_top1_jaccard_mean": 0.4089621126735611,
+  "single_seed_top5_jaccard_mean": 0.6207225908982742,
+  "cross_seed_spearman_mean": 0.8843982734168092,
+  "ens_vs_ens_top1_jaccard": 0.6221837088388215,
+  "ens_vs_ens_top5_jaccard": 0.8145849495733126,
+  "ens_vs_ens_spearman": 0.9426143731962923,
+  "train_thr": 0.6555009484291077,
+  "eval_thr": 1.1023215055465698,
+  "static_drift_rate_pct": 5.318534676332842,
+  "ks_val_vs_eval": 0.22263280080802939,
+  "iqr_expansion": 1.699207648745903,
+  "mean_score_val": 0.19910350441932678,
+  "mean_score_eval": 0.2709721326828003,
+  "shared_IF": 61,
+  "jaccard_IF": 0.06971428571428571,
+  "spearman_IF": 0.5358777229226565,
+  "shared_LOF": 41,
+  "jaccard_LOF": 0.04581005586592179,
+  "spearman_LOF": 0.6306481451794914,
+  "shared_OCSVM": 229,
+  "jaccard_OCSVM": 0.32390381895332393,
+  "spearman_OCSVM": 0.4768216013161279,
+  "ae_only_n": 203,
+  "ae_only_medians_raw": {
+    "unique_stations_this_month": 6.0,
+    "hours_between_fills": 106.1,
+    "implied_speed_kmh": 1.97,
+    "cumulative_monthly_litres": 200.68,
+    "monthly_quota_utilization_rate": 1.0
+  },
+  "normal_medians_raw": {
+    "unique_stations_this_month": 2.0,
+    "hours_between_fills": 118.68,
+    "implied_speed_kmh": 2.07,
+    "cumulative_monthly_litres": 72.88,
+    "monthly_quota_utilization_rate": 0.69
+  },
+  "val_loss_per_seed": {
+    "42": 0.19504417479038239,
+    "43": 0.22201167047023773,
+    "44": 0.21594277024269104,
+    "45": 0.20210294425487518,
+    "46": 0.18920163810253143,
+    "47": 0.18194705247879028,
+    "48": 0.19389118254184723,
+    "49": 0.198470801115036,
+    "50": 0.1814919114112854,
+    "51": 0.2109309881925583
+  },
+  "val_loss_mean": 0.19910351932048798,
+  "eval_flags": 468
+}
