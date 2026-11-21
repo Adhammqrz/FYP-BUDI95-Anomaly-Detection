@@ -83,6 +83,23 @@
     "is_impossible_travel",
     "is_first_transaction"
   ],
+  "IF_columns": [
+    "litres_dispensed",
+    "days_until_quota_reset",
+    "consecutive_station_distance_km",
+    "implied_speed_kmh",
+    "hours_between_fills",
+    "unique_stations_this_month",
+    "hours_of_day_sin",
+    "hours_of_day_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "payment_method_Touch 'n Go eWallet",
+    "payment_method_Setel",
+    "payment_method_Debit Card",
+    "payment_method_Credit Card",
+    "gender_M"
+  ],
   "cols_removed_after_encoding": [
     "day_of_week",
     "hours_of_day",
@@ -92,8 +109,8 @@
   ],
   "split_date": "2026-04-01",
   "anomaly_rate": 0.01,
-  "train_threshold_raw": 0.5900253305770675,
-  "eval_threshold_raw": 0.6246695878618903,
+  "train_threshold_raw": 0.5891578927068913,
+  "eval_threshold_raw": 0.6238420525275369,
   "random_state": 42,
   "sklearn_version": "1.9.1"
 }

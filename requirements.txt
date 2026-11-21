@@ -1,0 +1,11 @@
+streamlit
+joblib
+matplotlib
+seaborn
+numpy
+pandas
+scipy
+torch
+geopandas
+shapely
+ipykernel
