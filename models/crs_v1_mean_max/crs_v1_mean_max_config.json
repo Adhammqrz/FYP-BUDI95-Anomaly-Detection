@@ -1,0 +1,86 @@
+{
+  "name": "crs_v1_mean_max",
+  "formula": "(1-alpha)*sum_i(w_i*rank_i) + alpha*max_i(rank_i) + eps*mean_i(rank_i)",
+  "alpha": 0.25,
+  "weights": {
+    "IF": 0.2,
+    "LOF": 0.3,
+    "OCSVM": 0.15,
+    "AE": 0.35
+  },
+  "eps": 1e-06,
+  "model_order": [
+    "IF",
+    "LOF",
+    "OCSVM",
+    "AE"
+  ],
+  "rank_definition": "searchsorted(sorted reference raw scores, raw, side='right') / n_ref",
+  "rank_reference": "Q2 eval raw scores of each model (46,761 rows), saved as ref_sorted_*_raw.npy",
+  "threshold": {
+    "type": "dynamic",
+    "quantile": 0.99,
+    "eval_value": 0.9689442099944398,
+    "eval_alert_count": 468
+  },
+  "reason_codes": {
+    "vote_rank": 0.99,
+    "fallback": "consensus(lead:<model>)"
+  },
+  "inputs": {
+    "IF": {
+      "features": "15 columns (selected_features, in order)",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "files": "if15_seed*.joblib",
+      "score": "-score_samples, mean over seeds"
+    },
+    "LOF": {
+      "k": 350,
+      "metric": "euclidean",
+      "novelty": true,
+      "score": "-score_samples"
+    },
+    "OCSVM": {
+      "config": "ocsvm_rbf_g0.3x_w0.5_config.json",
+      "score": "-decision_function, mean of 5"
+    },
+    "AE": {
+      "config": "ae_c4_ens10_config.json",
+      "arch": "35-32-16-8-16-32-35",
+      "seeds": "42-51",
+      "score": "mean squared reconstruction error, mean over seeds"
+    }
+  },
+  "preprocessing": "see preprocess_config.json (clip caps, train-median fill, log1p, OHE, scaler)",
+  "selection_evidence": {
+    "design_seeds": [
+      101,
+      102
+    ],
+    "test_seed": 103,
+    "seed103": {
+      "weak_auc": 0.932,
+      "weak_recall": 31.2,
+      "strong_auc": 0.992,
+      "strong_recall": 76.1
+    },
+    "equal_weights_seed103": {
+      "weak_recall": 28.7,
+      "strong_recall": 74.1
+    }
+  },
+  "known_limits": [
+    "no real labels; validated on injected anomalies and overlap tests",
+    "injection favours AE and disfavours IF (IF sees 15 columns)",
+    "weights chosen among statistical ties using real-data cohort retention",
+    "AE top-1% list soft (ensemble Jaccard about 0.62); ranks are stable",
+    "IF-only retention 8.5%; OC-SVM and AE act as one quota-stress view (weight 0.50)"
+  ],
+  "recheck_rule": "each quarter: static CRS rate at the Q2 threshold, cohort retention, injection recall on a fresh seed; re-tune only if recall falls more than 5 points"
+}
