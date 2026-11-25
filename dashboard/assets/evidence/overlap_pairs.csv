@@ -1,0 +1,7 @@
+pair,shared_rows
+IF + LOF,134
+IF + OCSVM,122
+IF + AE,72
+LOF + OCSVM,49
+LOF + AE,42
+OCSVM + AE,258

@@ -1,7 +1,7 @@
 {
   "model_prefix": "lof",
-  "train_threshold_raw": 1.2589234113693237,
-  "eval_threshold_raw": 1.4284056499054136,
+  "train_threshold_raw": 1.299824595451355,
+  "eval_threshold_raw": 1.4665885750962184,
   "anomaly_rate": 0.01,
   "hyperparameters": {
     "n_neighbors": 350,

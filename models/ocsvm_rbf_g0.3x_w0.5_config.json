@@ -1,7 +1,7 @@
 {
   "model_name": "ocsvm_rbf_g0.3x_w0.5",
   "kernel": "rbf",
-  "gamma_absolute": 0.008571427315473557,
+  "gamma_absolute": 0.008823529817163944,
   "nu": 0.01,
   "subsample_size": 20000,
   "n_subsamples_averaged": 5,
@@ -46,14 +46,13 @@
     "station_state_Sabah",
     "station_state_Sarawak",
     "station_state_Selangor",
-    "station_state_Terengganu",
-    "gender_M"
+    "station_state_Terengganu"
   ],
   "score": "-decision_function, mean over ensemble members (higher = more anomalous)",
   "train_scoring": "out-of-bag mean; rows seen by all members are NaN",
-  "train_threshold_raw": 0.20243611434472938,
-  "eval_threshold_raw": 11.080687597259772,
-  "static_eval_flag_rate": 0.06554607472038665,
+  "train_threshold_raw": 0.15244042953123652,
+  "eval_threshold_raw": 10.820071817052694,
+  "static_eval_flag_rate": 0.06351446718419196,
   "sklearn_version": "1.9.1",
   "preprocessing": "see preprocess_config.json (clip_caps, log1p, ohe, scaler)"
 }

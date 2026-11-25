@@ -1,7 +1,7 @@
 {
   "model_name": "ae_c4_ens10",
   "type": "autoencoder (PyTorch)",
-  "architecture": "35-32-16-8-16-32-35, ReLU, linear output",
+  "architecture": "34-32-16-8-16-32-34, ReLU, linear output",
   "hidden_dims": [
     32,
     16
@@ -41,10 +41,9 @@
     "station_state_Sabah",
     "station_state_Sarawak",
     "station_state_Selangor",
-    "station_state_Terengganu",
-    "gender_M"
+    "station_state_Terengganu"
   ],
-  "gender_M_included": true,
+  "gender_M_included": false,
   "seeds": [
     42,
     43,
@@ -86,20 +85,20 @@
     }
   },
   "split": {
-    "file": "c:\\Users\\adham\\Desktop\\FYP-BUDI95 Anomaly Detection\\models/ae_split_indices.npz",
+    "file": "C:\\Users\\adham\\Desktop\\FYP-BUDI95 Anomaly Detection\\models/ae_split_indices.npz",
     "seed": 0,
     "val_fraction": 0.1
   },
   "score": "mean over 10 seeds of per-row mean squared reconstruction error (higher = more anomalous)",
   "train_scoring": "held-out val_idx rows only; fit_idx rows are NaN",
-  "train_threshold_raw": 0.6555009484291077,
-  "eval_threshold_raw": 1.1023215055465698,
-  "static_eval_flag_rate": 0.053185346763328416,
+  "train_threshold_raw": 0.6391496062278748,
+  "eval_threshold_raw": 1.0525751113891602,
+  "static_eval_flag_rate": 0.0513248219670238,
   "torch_version": "2.15.0+cpu",
   "preprocessing": "see preprocess_config.json (clip_caps, log1p, ohe, scaler)",
   "known_weaknesses": [
-    "top-1% ensemble-vs-ensemble Jaccard about 0.58",
+    "top-1% ensemble-vs-ensemble Jaccard about 0.51",
     "about 55% of top-1% flags shared with OC-SVM",
-    "train threshold comes from about 73 held-out rows"
+    "train threshold comes from 7,346 held-out rows"
   ]
 }

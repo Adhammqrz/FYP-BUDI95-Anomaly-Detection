@@ -1,0 +1,5 @@
+model,features,setting,static_rate_pct,ks,iqr_expansion,stability,drivers,catches
+IF,14 selected,500 trees,7.71,0.248,1.25,Seed Jaccard 0.714,"speed, gap, stations","Long jumps, high speed"
+LOF,34,"k = 350, Euclidean, novelty",4.55,0.184,1.69,Deterministic,"gap, speed, quota util","Rapid refills, high speed"
+OCSVM,34 (binary flags weighted 0.5),"RBF, gamma 0.3x scale, 5 subsample models",6.35,0.061,1.07,Subsample Jaccard 0.895,"stations, quota exhausted","Heavy quota users, many stations"
+AE,34,"34-32-16-8-16-32-34, 10-seed average",5.13,0.21,1.78,Ensemble Jaccard 0.515,"stations, quota util","Quota stress, unusual combinations"

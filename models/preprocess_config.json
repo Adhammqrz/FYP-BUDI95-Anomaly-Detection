@@ -33,13 +33,11 @@
     "station_state_Sabah",
     "station_state_Sarawak",
     "station_state_Selangor",
-    "station_state_Terengganu",
-    "gender_M"
+    "station_state_Terengganu"
   ],
   "nominal_cols": [
     "payment_method",
-    "station_state",
-    "gender"
+    "station_state"
   ],
   "skewed_cols": [
     "implied_speed_kmh",
@@ -47,7 +45,7 @@
     "hours_between_fills"
   ],
   "clip_caps": {
-    "implied_speed_kmh": 122.44847385519012,
+    "implied_speed_kmh": 122.43181656163456,
     "consecutive_station_distance_km": 1755.5279936617533,
     "hours_between_fills": 874.8598000000067
   },
@@ -67,7 +65,6 @@
     "station_state",
     "is_border_station",
     "age",
-    "gender",
     "is_ehailing",
     "hours_of_day",
     "day_of_week",
@@ -97,8 +94,7 @@
     "payment_method_Touch 'n Go eWallet",
     "payment_method_Setel",
     "payment_method_Debit Card",
-    "payment_method_Credit Card",
-    "gender_M"
+    "payment_method_Credit Card"
   ],
   "cols_removed_after_encoding": [
     "day_of_week",
@@ -109,8 +105,8 @@
   ],
   "split_date": "2026-04-01",
   "anomaly_rate": 0.01,
-  "train_threshold_raw": 0.5891578927068913,
-  "eval_threshold_raw": 0.6238420525275369,
+  "train_threshold_raw": 0.5899504978612056,
+  "eval_threshold_raw": 0.6262891749895572,
   "random_state": 42,
   "sklearn_version": "1.9.1"
 }

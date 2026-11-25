@@ -1,13 +1,13 @@
 {
   "model": "ocsvm_rbf_g0.3x_w0.5_ensemble",
-  "static_drift_rate_pct": 6.55,
+  "static_drift_rate_pct": 6.35,
   "total_eval_flags": 468,
   "spearman_correlation": {
-    "isolation_forest": 0.5553,
-    "local_outlier_factor": 0.4181
+    "isolation_forest": 0.5386,
+    "local_outlier_factor": 0.3891
   },
   "top_1_percent_overlap": {
-    "shared_with_if": 119,
-    "shared_with_lof": 56
+    "shared_with_if": 122,
+    "shared_with_lof": 49
   }
 }

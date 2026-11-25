@@ -9,3 +9,6 @@ torch
 geopandas
 shapely
 ipykernel
+plotly
+google-genai
+python-dotenv

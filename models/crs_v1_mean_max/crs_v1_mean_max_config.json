@@ -3,10 +3,10 @@
   "formula": "(1-alpha)*sum_i(w_i*rank_i) + alpha*max_i(rank_i) + eps*mean_i(rank_i)",
   "alpha": 0.25,
   "weights": {
-    "IF": 0.2,
+    "IF": 0.15,
     "LOF": 0.3,
     "OCSVM": 0.15,
-    "AE": 0.35
+    "AE": 0.4
   },
   "eps": 1e-06,
   "model_order": [
@@ -20,7 +20,7 @@
   "threshold": {
     "type": "dynamic",
     "quantile": 0.99,
-    "eval_value": 0.9689442099944398,
+    "eval_value": 0.9686304761703131,
     "eval_alert_count": 468
   },
   "reason_codes": {
@@ -29,16 +29,9 @@
   },
   "inputs": {
     "IF": {
-      "features": "15 columns (selected_features, in order)",
-      "seeds": [
-        42,
-        43,
-        44,
-        45,
-        46
-      ],
-      "files": "if15_seed*.joblib",
-      "score": "-score_samples, mean over seeds"
+      "features": "14 columns (selected_features, in order)",
+      "files": "iso_final.pkl",
+      "score": "-score_samples"
     },
     "LOF": {
       "k": 350,
@@ -52,7 +45,7 @@
     },
     "AE": {
       "config": "ae_c4_ens10_config.json",
-      "arch": "35-32-16-8-16-32-35",
+      "arch": "34-32-16-8-16-32-34",
       "seeds": "42-51",
       "score": "mean squared reconstruction error, mean over seeds"
     }
@@ -65,22 +58,22 @@
     ],
     "test_seed": 103,
     "seed103": {
-      "weak_auc": 0.932,
-      "weak_recall": 31.2,
-      "strong_auc": 0.992,
-      "strong_recall": 76.1
+      "weak_auc": 0.917,
+      "weak_recall": 31.333,
+      "strong_auc": 0.984,
+      "strong_recall": 58.111
     },
     "equal_weights_seed103": {
-      "weak_recall": 28.7,
-      "strong_recall": 74.1
+      "weak_recall": 27.556,
+      "strong_recall": 56.444
     }
   },
   "known_limits": [
     "no real labels; validated on injected anomalies and overlap tests",
-    "injection favours AE and disfavours IF (IF sees 15 columns)",
+    "injection favours AE and disfavours IF (IF sees 14 columns)",
     "weights chosen among statistical ties using real-data cohort retention",
-    "AE top-1% list soft (ensemble Jaccard about 0.62); ranks are stable",
-    "IF-only retention 8.5%; OC-SVM and AE act as one quota-stress view (weight 0.50)"
+    "AE top-1% list soft (ensemble Jaccard about 0.51); ranks are stable",
+    "IF-only retention 4.1%; OC-SVM and AE act as one quota-stress view (weight 0.55)"
   ],
   "recheck_rule": "each quarter: static CRS rate at the Q2 threshold, cohort retention, injection recall on a fresh seed; re-tune only if recall falls more than 5 points"
 }

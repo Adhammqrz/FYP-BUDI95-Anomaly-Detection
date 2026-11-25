@@ -1,0 +1,8 @@
+set,anomaly_type,IF,LOF,OCSVM,AE,CRS
+strong,border_long_jump_strong,43.0,8.0,31.7,5.0,50.7
+strong,border_quota_max_strong,26.7,5.7,37.3,16.3,49.7
+strong,ehailing_heavy,25.0,21.7,62.0,90.7,74.0
+weak,border_long_jump,3.3,0.0,2.3,2.0,7.3
+weak,border_quota_max,0.7,1.0,1.0,7.7,4.0
+weak,ehailing_high_util,0.7,0.3,3.3,13.0,3.3
+weak,station_hopping,17.0,81.7,62.0,52.0,82.7
