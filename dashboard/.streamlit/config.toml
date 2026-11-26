@@ -1,11 +1,38 @@
+# look and feel taken from the BUDI Rakyat app (budirakyat.gov.my)
 [theme]
+base = "light"
+font = "Poppins:https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+metricValueFontWeight = 700
+baseRadius = "large"
+buttonRadius = "full"
+
 primaryColor = "#362C96"
-backgroundColor = "#F3F2FA"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#1B1840"
+backgroundColor = "#F5F4FB"
+secondaryBackgroundColor = "#ECEAF7"
+textColor = "#2B2A3A"
+linkColor = "#362C96"
+borderColor = "#DCD9EE"
+
+redColor = "#BC2450"
+orangeColor = "#E8A20C"
+yellowColor = "#D4A106"
+greenColor = "#2FA59A"
+blueColor = "#3B9EF5"
+violetColor = "#362C96"
+grayColor = "#7A7891"
+
+chartCategoricalColors = ["#362C96", "#FDCB35", "#3B9EF5", "#BC2450", "#2FA59A", "#7C5CFC", "#0A1045"]
+dataframeHeaderBackgroundColor = "#ECEAF7"
+dataframeHeaderTextColor = "#362C96"
+dataframeBorderColor = "#DCD9EE"
 
 [theme.sidebar]
 backgroundColor = "#362C96"
 secondaryBackgroundColor = "#2A2278"
 textColor = "#FFFFFF"
+linkColor = "#FDCB35"
+borderColor = "#4A40A8"
 primaryColor = "#FDCB35"
+codeBackgroundColor = "#2A2278"
+codeTextColor = "#FFFFFF"

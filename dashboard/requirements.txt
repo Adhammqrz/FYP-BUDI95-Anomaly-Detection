@@ -5,3 +5,4 @@ pyarrow
 plotly
 python-dotenv
 google-genai
+scikit-learn

@@ -1,0 +1,6 @@
+check,value
+Rules scored in the weight search,"2,907 (67 within 0.005 of the best)"
+CRS beats LOF in 200 April resamples,99%
+Lowest RED-list Jaccard after a +/-0.05 weight change,0.977
+"Injection recall @1%, strong / weak (CRS)",91.6% / 38.1%
+"Injection recall @1%, strong / weak (best single)",93.1% (OC-SVM) / 46.2% (LOF)

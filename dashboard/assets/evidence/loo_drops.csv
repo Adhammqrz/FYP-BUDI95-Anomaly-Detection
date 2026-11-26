@@ -1,6 +1,0 @@
-removed_model,weak_recall_drop,strong_recall_drop
-IF,-1.56,3.28
-LOF,6.28,5.06
-OCSVM,-0.5,3.67
-AE,4.89,11.33
-OCSVM + AE,9.5,30.0

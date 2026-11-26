@@ -1,7 +1,7 @@
-pair,shared_rows
-IF + LOF,134
-IF + OCSVM,122
-IF + AE,72
-LOF + OCSVM,49
-LOF + AE,42
-OCSVM + AE,258
+pair,spearman,shared_alerts,jaccard
+Isolation Forest + Local Outlier Factor,0.748,261,0.437
+Isolation Forest + One-Class SVM,0.822,321,0.598
+Isolation Forest + Autoencoder,0.656,267,0.452
+Local Outlier Factor + One-Class SVM,0.541,267,0.452
+Local Outlier Factor + Autoencoder,0.826,229,0.364
+One-Class SVM + Autoencoder,0.478,306,0.554

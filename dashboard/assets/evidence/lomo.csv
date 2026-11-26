@@ -1,0 +1,6 @@
+models,pr_auc,precision_1,f1_35,change
+All four,0.552,0.899,0.515,0.0
+Without IF,0.55,0.881,0.521,-0.002
+Without LOF,0.53,0.89,0.493,-0.022
+Without OC-SVM,0.551,0.872,0.496,-0.001
+Without AE,0.562,0.899,0.521,0.01

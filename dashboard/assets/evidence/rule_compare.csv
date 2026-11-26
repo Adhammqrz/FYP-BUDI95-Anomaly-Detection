@@ -1,6 +1,0 @@
-rule,how,weak_recall,strong_recall,J,verdict
-mean,average of the four ranks,29.3,59.8,0.944,kept
-max,highest of the four ranks,27.5,32.9,0.938,kept as the max term
-blend,"half mean, half max",28.3,55.1,0.946,kept
-grouped,OC-SVM and AE merged first,23.3,45.0,0.929,rejected
-vote_bonus,mean plus a bonus per model that flags the row,23.1,36.8,0.942,rejected

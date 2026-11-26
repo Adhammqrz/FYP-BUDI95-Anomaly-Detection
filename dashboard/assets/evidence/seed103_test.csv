@@ -1,8 +1,0 @@
-rule,weak_auc,weak_recall,strong_auc,strong_recall
-Isolation Forest,0.763,7.0,0.961,31.556
-Local Outlier Factor,0.883,27.556,0.944,11.778
-One-Class SVM,0.863,21.778,0.974,43.667
-Autoencoder,0.932,20.556,0.967,37.333
-Equal weights,0.902,27.556,0.984,56.444
-Final CRS,0.917,31.333,0.984,58.111
-Any model flags it (oracle),,34.333,,65.0

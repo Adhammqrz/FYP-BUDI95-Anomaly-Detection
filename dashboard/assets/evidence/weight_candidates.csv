@@ -1,5 +1,0 @@
-candidate,J,inside_tolerance,weak_recall,strong_recall,kept_IF_only_pct,kept_LOF_only_pct,kept_OCSVM_only_pct,kept_AE_only_pct
-"Final [0.15, 0.30, 0.15, 0.40]",0.9528,True,30.9,58.4,4.1,33.1,17.4,31.5
-"[0.15, 0.30, 0.20, 0.35]",0.9518,True,30.7,58.1,4.6,34.1,17.4,27.9
-"Earlier pick [0.20, 0.30, 0.15, 0.35]",0.9499,False,30.4,57.9,6.9,34.1,17.4,27.9
-Equal [0.25 each],0.9456,False,28.7,57.5,10.1,31.4,18.2,20.0

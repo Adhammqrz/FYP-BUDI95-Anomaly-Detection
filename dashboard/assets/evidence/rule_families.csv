@@ -1,0 +1,5 @@
+rule,roc_auc,pr_auc,precision_1,f1_35
+Mean of ranks,0.884,0.525,0.862,0.487
+Highest rank (max),0.894,0.556,0.862,0.529
+"Blend, alpha 0.5",0.889,0.54,0.881,0.51
+Vote bonus,0.884,0.54,0.89,0.499

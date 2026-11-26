@@ -1,0 +1,13 @@
+split,model,roc_auc,pr_auc,precision_1,recall_1,fpr_1,f1_35
+April (selection),Isolation Forest,0.8721,0.5164,0.8624,0.2806,0.0014,0.4846
+April (selection),Local Outlier Factor,0.9031,0.5361,0.8532,0.2776,0.0015,0.479
+April (selection),One-Class SVM,0.8358,0.5252,0.8807,0.2866,0.0012,0.5014
+April (selection),Autoencoder,0.8835,0.4525,0.7339,0.2388,0.0028,0.4594
+April (selection),Equal-weight blend,0.8865,0.5325,0.8807,0.2866,0.0012,0.493
+April (selection),CRS (final),0.8899,0.5621,0.8991,0.2925,0.001,0.521
+May to July (test),Isolation Forest,0.8886,0.5379,0.8688,0.2514,0.0014,0.5013
+May to July (test),Local Outlier Factor,0.9194,0.5306,0.8156,0.236,0.0019,0.5004
+May to July (test),One-Class SVM,0.859,0.5368,0.8219,0.2378,0.0018,0.5328
+May to July (test),Autoencoder,0.9001,0.4424,0.725,0.2098,0.0028,0.4376
+May to July (test),Equal-weight blend,0.9055,0.5417,0.8438,0.2441,0.0016,0.5166
+May to July (test),CRS (final),0.908,0.5725,0.8812,0.255,0.0012,0.5499

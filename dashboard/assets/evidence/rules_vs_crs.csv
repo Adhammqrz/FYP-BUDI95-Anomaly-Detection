@@ -1,0 +1,9 @@
+split,approach,alerts,caught,precision,recall
+April (selection),Existing rules (any rule fires),186.0,111,0.5968,0.3313
+April (selection),CRS top 1%,109.0,98,0.8991,0.2925
+April (selection),Anomalies caught by the CRS but by no rule,,25,,
+April (selection),Anomalies caught by both,,73,,
+May to July (test),Existing rules (any rule fires),649.0,383,0.5901,0.3463
+May to July (test),CRS top 1%,320.0,282,0.8812,0.255
+May to July (test),Anomalies caught by the CRS but by no rule,,69,,
+May to July (test),Anomalies caught by both,,213,,

@@ -1,0 +1,13 @@
+anomaly_type,severity,n,crs_pct,rules_pct
+border_smuggling,strong,84,47.6,58.3
+border_smuggling,weak,41,17.1,51.2
+card_sharing,strong,26,7.7,53.8
+card_sharing,weak,42,9.5,14.3
+ehailing_misuse,strong,78,94.9,87.2
+ehailing_misuse,weak,38,39.5,5.3
+night_bulk,strong,56,32.1,12.5
+night_bulk,weak,35,25.7,28.6
+quota_draining,strong,179,4.5,4.5
+quota_draining,weak,115,0.0,2.6
+station_hopping,strong,364,28.8,53.6
+station_hopping,weak,48,0.0,0.0
