@@ -12,6 +12,27 @@ Composite Risk Score (CRS), explains each alert and puts it in front of a human 
 
 ---
 
+## Quick start: run the dashboard
+
+All results are already computed and stored in `dashboard/assets`, so the dashboard runs without re-running any
+notebook. You need Python 3.13 and Git; setup takes about 10 to 20 minutes, mostly downloading.
+
+```powershell
+git clone https://github.com/Adhammqrz/FYP-BUDI95-Anomaly-Detection.git
+cd FYP-BUDI95-Anomaly-Detection/dashboard
+python -m venv venv
+.\venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run main.py
+```
+
+The app opens at http://localhost:8501. No API key is needed: without one, each alert gets the template
+explanation instead of a Gemini summary. Git LFS is not needed for the dashboard.
+
+On macOS or Linux, activate the environment with `source venv/bin/activate` instead.
+
+---
+
 ## Contents
 
 1. [Problem statements and objectives](#problem-statements-and-objectives)
@@ -120,8 +141,7 @@ contribution (a perturbation / occlusion local explanation, computed offline).
 │   └── screenshot/           BUDI Rakyat app screenshots used for the dashboard design
 ├── notebooks/
 │   ├── EDA/                  EDA.ipynb, pre-processing.ipynb
-│   ├── model building/       IF, LOF, SVM, AE notebooks and model_ensembling.ipynb (CRS)
-│   └── system_understanding.docx
+│   └── model building/       IF, LOF, SVM, AE notebooks and model_ensembling.ipynb (CRS)
 ├── models/
 │   ├── IF/ LOF/ OCSVM/ AE/   fitted models, configs, sweeps, reference score distributions
 │   ├── CRS/                  crs_config.json and reference rank distributions
@@ -149,7 +169,8 @@ in the scored months is about 3.4%.
 
 ## Setup
 
-Python 3.13 on Windows was used (scikit-learn 1.9.1, PyTorch 2.15 CPU, Streamlit 1.67).
+For the full project (notebooks and dashboard). Python 3.13 on Windows was used; all package versions are pinned
+in `requirements.txt`.
 
 ```powershell
 git clone https://github.com/Adhammqrz/FYP-BUDI95-Anomaly-Detection.git
@@ -163,6 +184,9 @@ pip install -r requirements.txt
 
 `requirements.txt` covers the notebooks and the dashboard. `dashboard/requirements.txt` is the smaller set needed
 to run the dashboard only (for example on Streamlit Community Cloud).
+
+On Linux, plain `pip install torch` downloads the much larger CUDA build. Install the CPU build first with
+`pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`, then the rest of the requirements.
 
 ## Reproducing the pipeline
 
@@ -248,6 +272,5 @@ model (top 1% alerts identical, scores within 3e-5 relative). The dashboard does
 
 ## Documentation
 
-- `notebooks/system_understanding.docx`: the whole system from model building to the dashboard output, page by
-  page, tied to the problem statements and objectives.
-- Each notebook ends with a summary of its decisions and results.
+Each notebook ends with a summary of its decisions and results. The Models and CRS page of the dashboard
+collects the evidence behind every design choice.

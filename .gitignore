@@ -27,3 +27,6 @@ dashboard/assets/explanations.json
 Thumbs.db
 desktop.ini
 ~$*
+
+# personal documents kept outside the repo
+notebooks/system_understanding.docx
