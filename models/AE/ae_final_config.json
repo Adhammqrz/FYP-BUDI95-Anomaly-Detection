@@ -1,0 +1,93 @@
+{
+  "model_name": "ae_final",
+  "architecture": "34-24-4-24-34, ReLU, linear output",
+  "hidden_dims": [
+    24
+  ],
+  "bottleneck_dim": 4,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "weights_files": [
+    "ae_final_seed42.pt",
+    "ae_final_seed43.pt",
+    "ae_final_seed44.pt",
+    "ae_final_seed45.pt",
+    "ae_final_seed46.pt",
+    "ae_final_seed47.pt",
+    "ae_final_seed48.pt",
+    "ae_final_seed49.pt",
+    "ae_final_seed50.pt",
+    "ae_final_seed51.pt"
+  ],
+  "feature_cols": [
+    "litres_dispensed",
+    "hours_between_fills",
+    "is_border_station",
+    "is_ehailing",
+    "is_midnight",
+    "consecutive_station_distance_km",
+    "monthly_quota_utilization_rate",
+    "days_until_quota_reset",
+    "unique_stations_this_month",
+    "quota_exhausted_flag",
+    "implied_speed_kmh",
+    "is_first_transaction",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "hours_of_day_sin",
+    "hours_of_day_cos",
+    "payment_method_Credit Card",
+    "payment_method_Debit Card",
+    "payment_method_Setel",
+    "payment_method_Touch 'n Go eWallet",
+    "station_state_Kedah",
+    "station_state_Kelantan",
+    "station_state_Kuala Lumpur",
+    "station_state_Melaka",
+    "station_state_Negeri Sembilan",
+    "station_state_Pahang",
+    "station_state_Penang",
+    "station_state_Perak",
+    "station_state_Perlis",
+    "station_state_Putrajaya",
+    "station_state_Sabah",
+    "station_state_Sarawak",
+    "station_state_Selangor",
+    "station_state_Terengganu"
+  ],
+  "training": {
+    "loss": "MSE",
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "batch": 256,
+    "max_epochs": 500,
+    "early_stopping_patience": 40,
+    "lr_schedule": {
+      "type": "ReduceLROnPlateau",
+      "factor": 0.5,
+      "patience": 10
+    }
+  },
+  "split": {
+    "file": "ae_split_indices.npz",
+    "seed": 0,
+    "val_fraction": 0.1
+  },
+  "score": "mean over seeds of the per-row mean squared reconstruction error (higher = more anomalous)",
+  "train_scoring": "held-out val_idx rows only; rows used for fitting are NaN in model_scores_train.csv",
+  "train_threshold_raw": 1.4103844165802002,
+  "eval_threshold_raw": 1.551376461982727,
+  "static_eval_flag_rate": 0.014690083609696857,
+  "torch_version": "2.15.0+cpu"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "crs_final",
+  "formula": "(1-alpha)*sum_i(w_i*rank_i) + alpha*max_i(rank_i) + eps*mean_i(rank_i)",
+  "models": [
+    "IF",
+    "LOF",
+    "OCSVM"
+  ],
+  "alpha": 0.5,
+  "weights": {
+    "IF": 0.3,
+    "LOF": 0.45,
+    "OCSVM": 0.25
+  },
+  "eps": 1e-06,
+  "rank_definition": "searchsorted(sorted eval raw scores of the model, raw, side='right') / n",
+  "threshold": {
+    "type": "dynamic top 1%",
+    "eval_value": 0.9894734526541019,
+    "eval_alert_count": 429
+  },
+  "review_priority": {
+    "1": "flagged by 2+ models",
+    "2": "flagged by one model",
+    "3": "consensus only"
+  },
+  "selection": {
+    "metric": "April PR-AUC",
+    "tolerance": 0.005,
+    "best_single": {
+      "model": "LOF",
+      "pr_auc": 0.536
+    },
+    "crs_april_pr_auc": 0.562,
+    "dropped_models": [
+      "AE"
+    ],
+    "bootstrap_win_rate": 0.99,
+    "min_weight_change_jaccard": 0.9769585253456221
+  },
+  "inputs": {
+    "IF": "IF/iso_final.pkl",
+    "LOF": "LOF/lof_final.joblib",
+    "OCSVM": "OCSVM/ocsvm_final.joblib",
+    "AE": "AE/ae_final_config.json"
+  }
+}

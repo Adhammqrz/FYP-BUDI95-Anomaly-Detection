@@ -12,3 +12,4 @@ ipykernel
 plotly
 google-genai
 python-dotenv
+scikit-learn

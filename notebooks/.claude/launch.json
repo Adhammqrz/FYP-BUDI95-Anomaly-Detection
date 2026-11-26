@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard",
+      "runtimeExecutable": "C:/Users/adham/Desktop/FYP-BUDI95 Anomaly Detection/fypenv/Scripts/streamlit.exe",
+      "runtimeArgs": ["run", "C:/Users/adham/Desktop/FYP-BUDI95 Anomaly Detection/dashboard/main.py", "--server.port", "8501", "--server.headless", "true"],
+      "port": 8501
+    }
+  ]
+}

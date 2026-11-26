@@ -1,4 +1,71 @@
 {
+  "split_date": "2026-04-01",
+  "training_cols": [
+    "litres_dispensed",
+    "payment_method",
+    "hours_between_fills",
+    "station_state",
+    "is_border_station",
+    "age",
+    "is_ehailing",
+    "hours_of_day",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "is_midnight",
+    "consecutive_station_distance_km",
+    "monthly_quota_utilization_rate",
+    "days_until_quota_reset",
+    "unique_stations_this_month",
+    "quota_exhausted_flag",
+    "implied_speed_kmh",
+    "is_impossible_travel",
+    "is_first_transaction"
+  ],
+  "fill_values": {
+    "hours_between_fills": 147.8,
+    "consecutive_station_distance_km": 177.01374462288746,
+    "implied_speed_kmh": 0.7018671152539633
+  },
+  "bool_cols": [
+    "is_border_station",
+    "is_ehailing",
+    "is_weekend",
+    "is_midnight",
+    "quota_exhausted_flag",
+    "is_impossible_travel",
+    "is_first_transaction"
+  ],
+  "day_map": {
+    "Monday": 0,
+    "Tuesday": 1,
+    "Wednesday": 2,
+    "Thursday": 3,
+    "Friday": 4,
+    "Saturday": 5,
+    "Sunday": 6
+  },
+  "skewed_cols": [
+    "implied_speed_kmh",
+    "consecutive_station_distance_km",
+    "hours_between_fills"
+  ],
+  "clip_caps": {
+    "implied_speed_kmh": 363.9675271467311,
+    "consecutive_station_distance_km": 1755.5279936617533,
+    "hours_between_fills": 998.2175333333331
+  },
+  "nominal_cols": [
+    "payment_method",
+    "station_state"
+  ],
+  "cols_removed_after_encoding": [
+    "day_of_week",
+    "hours_of_day",
+    "is_impossible_travel",
+    "age",
+    "is_weekend"
+  ],
   "feature_cols": [
     "litres_dispensed",
     "hours_between_fills",
@@ -35,78 +102,6 @@
     "station_state_Selangor",
     "station_state_Terengganu"
   ],
-  "nominal_cols": [
-    "payment_method",
-    "station_state"
-  ],
-  "skewed_cols": [
-    "implied_speed_kmh",
-    "consecutive_station_distance_km",
-    "hours_between_fills"
-  ],
-  "clip_caps": {
-    "implied_speed_kmh": 122.43181656163456,
-    "consecutive_station_distance_km": 1755.5279936617533,
-    "hours_between_fills": 874.8598000000067
-  },
-  "day_map": {
-    "Monday": 0,
-    "Tuesday": 1,
-    "Wednesday": 2,
-    "Thursday": 3,
-    "Friday": 4,
-    "Saturday": 5,
-    "Sunday": 6
-  },
-  "training_cols": [
-    "litres_dispensed",
-    "payment_method",
-    "hours_between_fills",
-    "station_state",
-    "is_border_station",
-    "age",
-    "is_ehailing",
-    "hours_of_day",
-    "day_of_week",
-    "month",
-    "is_weekend",
-    "is_midnight",
-    "consecutive_station_distance_km",
-    "monthly_quota_utilization_rate",
-    "days_until_quota_reset",
-    "unique_stations_this_month",
-    "quota_exhausted_flag",
-    "implied_speed_kmh",
-    "is_impossible_travel",
-    "is_first_transaction"
-  ],
-  "IF_columns": [
-    "litres_dispensed",
-    "days_until_quota_reset",
-    "consecutive_station_distance_km",
-    "implied_speed_kmh",
-    "hours_between_fills",
-    "unique_stations_this_month",
-    "hours_of_day_sin",
-    "hours_of_day_cos",
-    "day_of_week_sin",
-    "day_of_week_cos",
-    "payment_method_Touch 'n Go eWallet",
-    "payment_method_Setel",
-    "payment_method_Debit Card",
-    "payment_method_Credit Card"
-  ],
-  "cols_removed_after_encoding": [
-    "day_of_week",
-    "hours_of_day",
-    "is_impossible_travel",
-    "age",
-    "is_weekend"
-  ],
-  "split_date": "2026-04-01",
   "anomaly_rate": 0.01,
-  "train_threshold_raw": 0.5899504978612056,
-  "eval_threshold_raw": 0.6262891749895572,
-  "random_state": 42,
   "sklearn_version": "1.9.1"
 }
