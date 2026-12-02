@@ -135,7 +135,7 @@ contribution (a perturbation / occlusion local explanation, computed offline).
 .
 ├── dataset/
 │   ├── raw/                  original synthetic tables
-│   ├── raw_supervised/       synthetic tables with anomaly labels (transaction_labels.csv, user_labels.csv)
+│   ├── raw_supervised/       synthetic tables used by the pipeline, with anomaly labels (transaction_labels.csv)
 │   ├── interim/              cleaned tables (EDA.ipynb)
 │   ├── processed/            merged, train and eval sets (pre-processing.ipynb)
 │   └── screenshot/           BUDI Rakyat app screenshots used for the dashboard design
@@ -163,9 +163,17 @@ contribution (a perturbation / occlusion local explanation, computed offline).
 ## Data
 
 Synthetic BUDI95 data: 3,000 users, 26 stations, transactions from October 2025 to July 2026, RON95 market prices
-and the BUDI95 price. `dataset/raw_supervised/` adds anomaly labels for the evaluation only: card sharing, quota
-draining, border smuggling, night bulk buying, impossible travel, e-hailing misuse and others. The anomaly rate
-in the scored months is about 3.4%.
+and the BUDI95 price. `dataset/raw_supervised/transaction_labels.csv` holds one label per transaction, used for
+evaluation only:
+
+| Column | Meaning |
+|---|---|
+| `transaction_id` | Joins to `transactions_dataset.csv` |
+| `is_anomaly` | 1 = anomaly, 0 = normal (2,656 anomalies, 2.5% of all transactions) |
+| `anomaly_type` | `station_hopping`, `quota_draining`, `ehailing_misuse`, `border_smuggling`, `night_bulk`, `card_sharing`, `normal`, or `data_glitch` (the 111 zero-litre rows, removed in cleaning) |
+| `severity` | `strong` or `weak`, for anomalies only |
+
+The anomaly rate is about 1.9% in the training months and 3.4% in the scored months.
 
 ## Setup
 
