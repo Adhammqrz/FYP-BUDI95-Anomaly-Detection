@@ -1,7 +1,7 @@
 import streamlit as st
 
 import configs as C
-from utils import (get_all, page_header, rank_chart, facts_table, crs_breakdown, build_evidence, template_explanation,
+from utils import (get_all, page_header, rank_chart, facts_table, crs_breakdown, build_evidence,
                    generate_explanation, load_explanations, load_feedback, save_feedback, tx_contributions,
                    contribution_chart, top_share, receipt, tags, USER_PAGE, STATION_PAGE)
 
@@ -16,7 +16,7 @@ if not tx_id or tx_id not in set(df_all["transaction_id"]):
 row = df_all[df_all["transaction_id"] == tx_id].iloc[0]
 page_header(f"Transaction {tx_id}", "Why the models flagged this transaction, and the auditor's decision.")
 
-# ---- summary, laid out like the BUDI Rakyat transaction page
+# ---- summary, facts and links
 TIER_TAG = {"High": ("#FBE3EA", C.BRAND["crimson"]), "Medium": ("#FDF1DC", "#B7791F"), "Low": ("#E3F4F2", C.BRAND["teal"])}
 left, right = st.columns([3, 2], gap="large")
 with left:
@@ -41,7 +41,7 @@ with left:
             st.switch_page(STATION_PAGE)
 with right:
     pump = row["litres_dispensed"] * row["ron95"]
-    receipt([("Litres filled", f"{row['litres_dispensed']:.2f} L"), ("Harga pam value", f"RM {pump:.2f}"),
+    receipt([("Litres filled", f"{row['litres_dispensed']:.2f} L"), ("Pump Price", f"RM {pump:.2f}"),
              ("BUDI95 subsidy", f"RM {row['subsidy_rm']:.2f}"), ("Paid by user", f"RM {pump - row['subsidy_rm']:.2f}"),
              ("Quota used this month", f"{row['monthly_quota_utilization_rate']:.0%}")])
 
@@ -80,13 +80,13 @@ if st.button("Generate explanation with Gemini", icon=":material/auto_awesome:")
     with st.spinner("Asking Gemini..."):
         st.toast(generate_explanation(tx_id, ev))
     saved = load_explanations().get(tx_id)
-with st.container(border=True):
-    if saved:
+if saved:
+    with st.container(border=True):
         st.markdown(saved["text"])
         st.caption(f"Source: {saved['source']}. {C.DISCLAIMER}")
-    else:
-        st.markdown(template_explanation(ev))
-        st.caption(f"Source: template (press the button for a Gemini summary). {C.DISCLAIMER}")
+else:
+    st.caption("No explanation yet. Press the button to generate one; if Gemini is unavailable or its answer "
+               "fails the checks, the template explanation is shown instead.")
 
 # ---- human review
 st.subheader("Auditor decision")

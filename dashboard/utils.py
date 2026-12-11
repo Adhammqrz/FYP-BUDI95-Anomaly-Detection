@@ -233,7 +233,6 @@ TX_COLUMNS = {
     "decision": "Decision",
 }
 
-
 # ================================================================ charts: monitor
 def tier_donut(df):
     counts = df["tier"].value_counts().reindex(C.TIER_ORDER, fill_value=0).rename_axis("tier").reset_index(name="count")
@@ -301,7 +300,7 @@ def station_map(stats):
                                      "station_lng": False, "transactions": True},
                          map_style="carto-positron")
     fig.update_layout(coloraxis_colorbar_title="High alert %")
-    return style(fig, "Stations by High-alert rate (size = transactions)", height=430)
+    return style(fig, "Stations by High-alert rate", height=430)
 
 
 def alerts_by_state(df):
@@ -318,11 +317,19 @@ def rules_vs_ml_chart(df):
     d = pd.DataFrame({
         "group": ["High alerts with a rule", "High alerts with no rule", "Rule hits rated Low by the models"],
         "count": [int((high & df["any_rule"]).sum()), int((high & ~df["any_rule"]).sum()),
-                  int((df["any_rule"] & (df["tier"] == "Low")).sum())]})
-    fig = px.bar(d, x="count", y="group", orientation="h", text="count",
-                 color="group", color_discrete_sequence=[C.BRAND["indigo"], C.BRAND["crimson"], C.BRAND["grey"]])
-    fig.update_layout(showlegend=False, xaxis_title="Transactions", yaxis_title="")
-    return style(fig, "Existing rules versus the models", height=280)
+                  int((df["any_rule"] & (df["tier"] == "Low")).sum())],
+        "total": [int(high.sum())] * 2 + [int(df["any_rule"].sum())],
+        "color": [C.BRAND["indigo"], C.BRAND["crimson"], C.BRAND["grey"]]})
+    d["soft"] = [f"rgba({int(c[1:3], 16)},{int(c[3:5], 16)},{int(c[5:7], 16)},0.22)" for c in d["color"]]
+    d["label"] = [f"{g}<br><b>{c:,} of {t:,} ({c / t:.0%})</b>" for g, c, t in zip(d["group"], d["count"], d["total"])]
+
+    fig = go.Figure([go.Bar(x=d["count"], y=d["label"], orientation="h", marker_color=d["color"],
+                            customdata=d["group"], hovertemplate="%{customdata}: %{x:,}<extra></extra>"),
+                     go.Bar(x=d["total"] - d["count"], y=d["label"], orientation="h", marker_color=d["soft"],
+                            customdata=d["total"], hovertemplate="Out of %{customdata:,}<extra></extra>")])
+    fig.update_layout(barmode="stack", showlegend=False, xaxis_title="Transactions", yaxis_title="",
+                      yaxis_autorange="reversed")
+    return style(fig, "Existing rules versus the models", height=300)
 
 
 # ================================================================ users and stations

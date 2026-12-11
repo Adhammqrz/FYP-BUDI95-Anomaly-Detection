@@ -10,6 +10,7 @@ Run from the dashboard folder:
     python build/build_evidence.py
 """
 import sys
+import itertools
 from pathlib import Path
 
 import numpy as np
@@ -76,6 +77,33 @@ def top_in(s, mask, budget=0.01):
     out = np.zeros(len(s), dtype=bool)
     out[mask] = s[mask] >= np.quantile(s[mask], 1 - budget)
     return out
+
+
+def weight_alpha_search(sc, y, apr, alphas=(0.0, 0.25, 0.5), tol=0.005, best_single=0.5361):
+    """April search over alpha and weights for the CRS models (same grid and pick rule as model_ensembling)."""
+    models = C.CRS_MODELS
+    r, ya = sc[[f"{C.PFX[m]}_norm" for m in models]].to_numpy()[apr], y[apr]
+    crs = lambda a, w: (1 - a) * (r @ np.asarray(w)) + a * r.max(axis=1) + C.EPS * r.mean(axis=1)
+    steps = np.round(np.arange(0.05, 0.86, 0.05), 2)
+    grid = [w for w in itertools.product(steps, repeat=len(models)) if abs(sum(w) - 1) < 1e-9]
+    g = pd.DataFrame([{"alpha": a, "w": w, **label_metrics(ya, crs(a, w))} for a in alphas for w in grid])
+
+    ok = g[g["pr_auc"] > best_single]
+    band = ok[ok["pr_auc"] >= ok["pr_auc"].max() - tol].copy()
+    band["dist_equal"] = [np.abs(np.asarray(w) - 1 / len(models)).sum() for w in band["w"]]
+    pick = band.sort_values(["alpha", "dist_equal"]).iloc[0]
+
+    equal = (1 / len(models),) * len(models)
+    rows = []
+    for a in alphas:
+        rows.append({"alpha": a, "w": equal, "role": "Equal weights", **label_metrics(ya, crs(a, equal))})
+        rows.append({**g.loc[g.loc[g["alpha"] == a, "pr_auc"].idxmax()], "role": "Best at this alpha"})
+    rows.append({**pick.drop("dist_equal"), "role": "Chosen (CRS)"})
+
+    d = pd.DataFrame(rows)
+    d["weights"] = [" / ".join(f"{v:.2f}" for v in w) for w in d["w"]]
+    d["in_band"] = d["alpha"].map(band["alpha"].value_counts()).fillna(0).astype(int)
+    return d[["alpha", "weights", "role", "roc_auc", "pr_auc", "precision_1", "f1_35", "in_band"]]
 
 
 def main():
@@ -152,7 +180,10 @@ def main():
                    "jaccard": (flags[a] & flags[b]).sum() / (flags[a] | flags[b]).sum()} for a, b in pairs]) \
         .round(3).to_csv(out / "overlap_pairs.csv", index=False)
 
-    # 6. copied tables
+    # 6. weight and alpha choice (April)
+    weight_alpha_search(sc, y, apr).round(4).to_csv(out / "weight_alpha.csv", index=False)
+
+    # 7. copied tables
     HEALTH_CHECKS.to_csv(out / "health_checks.csv", index=False)
     LOMO.to_csv(out / "lomo.csv", index=False)
     RULE_FAMILIES.to_csv(out / "rule_families.csv", index=False)

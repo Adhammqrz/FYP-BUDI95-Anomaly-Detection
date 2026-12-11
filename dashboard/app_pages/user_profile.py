@@ -5,8 +5,7 @@ from utils import (get_df, get_all, page_header, user_summary, user_quota_chart,
                    tx_table, TX_COLUMNS)
 
 ORIGIN = "app_pages/user_profile.py"
-page_header("User profile", "Look up one user (IDs are masked). Protects citizens' quota: shows whether a quota is "
-            "drained faster or in more places than normal.")
+page_header("User profile", "Look up one user (IDs are masked). Protects citizens' quota: shows the behaviour of users who are flagged by the models, and how their quota is being used. ")
 df, df_all = get_df(), get_all()
 
 summary = user_summary(df)

@@ -23,7 +23,7 @@ with st.container(horizontal=True):
     st.metric("Border station", "Yes" if row["is_border_station"] else "No", border=True)
     st.metric("Transactions", f"{int(row['transactions']):,}", border=True)
     st.metric("High alerts", f"{int(row['high']):,}", border=True)
-    st.metric("High-alert rate", f"{row['alert_rate']:.2f}%", f"{row['alert_rate'] - avg_rate:+.2f} pts vs all stations",
+    st.metric("High-alert rate", f"{row['alert_rate']:.2f}%", f"{row['alert_rate'] - avg_rate:+.2f} vs all stations", 
               delta_color="inverse", border=True)
     st.metric("Subsidy value in flagged transactions", rm(row["subsidy_at_risk"]), border=True)
 
