@@ -26,8 +26,9 @@ pip install -r requirements.txt
 streamlit run main.py
 ```
 
-The app opens at http://localhost:8501. No API key is needed: without one, each alert gets the template
-explanation instead of a Gemini summary. Git LFS is not needed for the dashboard.
+The app runs locally at http://localhost:8501; it is not deployed online. No API key is needed: without one, the
+"Generate explanation with Gemini" button gives the template explanation instead. Git LFS is not needed for the
+dashboard.
 
 On macOS or Linux, activate the environment with `source venv/bin/activate` instead.
 
@@ -81,8 +82,8 @@ Labels are used only to choose settings (April 2026) and for a one-off test (May
 - Alert budget: the top 1% of scores (429 alerts over the eval period).
 - Dynamic threshold: the cut-off is the top 1% of the current scores, not a threshold fixed on training data.
 - Selection: the simplest setting within 0.01 April PR-AUC of the best, if its alerts are stable (Jaccard ≥ ~0.7).
-- Five health checks: stability, score drift (KS), static vs dynamic threshold, shared alert features, agreement
-  with the impossible-travel rule.
+- Three health checks on each final model: stability of the top-1% alerts across seeds (Jaccard), static vs
+  dynamic threshold (with the KS drift test), and agreement with the impossible-travel rule (AUC and lift).
 
 **Models**
 
@@ -103,8 +104,10 @@ CRS = (1 - α) × Σ wᵢ · rankᵢ  +  α × max(rankᵢ)
 ```
 
 Each model's score is converted to a percentile rank. The weighted mean rewards agreement; the max term keeps a
-strong single-model alert. Weights and α were searched on April (2,907 combinations), the Autoencoder was dropped
-because removing it raised April PR-AUC by 0.010, and the rule was locked before the test months were scored.
+strong single-model alert. Weights (steps of 0.05) and α (0, 0.25, 0.5) were first searched on April with all four
+models (2,907 combinations). The Autoencoder was dropped because removing it raised April PR-AUC by 0.010, and the
+weights were re-searched on the other three: every rule within 0.005 of the best uses α = 0.5, and the chosen
+weights are the closest to equal among them. The rule was locked before the test months were scored.
 
 **Risk tiers**
 
@@ -138,13 +141,15 @@ contribution (a perturbation / occlusion local explanation, computed offline).
 │   ├── raw_supervised/       synthetic tables used by the pipeline, with anomaly labels (transaction_labels.csv)
 │   ├── interim/              cleaned tables (EDA.ipynb)
 │   ├── processed/            merged, train and eval sets (pre-processing.ipynb)
-│   └── screenshot/           BUDI Rakyat app screenshots used for the dashboard design
+│   ├── screenshot/           BUDI Rakyat app screenshots used for the dashboard design
+│   └── ERD_BUDI95_supervised.drawio   entity relationship diagram of the tables (draw.io)
 ├── notebooks/
 │   ├── EDA/                  EDA.ipynb, pre-processing.ipynb
 │   └── model building/       IF, LOF, SVM, AE notebooks and model_ensembling.ipynb (CRS)
 ├── models/
 │   ├── IF/ LOF/ OCSVM/ AE/   fitted models, configs, sweeps, reference score distributions
 │   ├── CRS/                  crs_config.json and reference rank distributions
+│   ├── crs_v1_mean_max/      earlier four-model CRS (with the Autoencoder), kept for comparison
 │   ├── X_train_scaled.npy    model inputs (scaled features)
 │   ├── X_eval_scaled.npy
 │   ├── scaler.pkl, ohe.pkl, preprocess_config.json
@@ -157,6 +162,7 @@ contribution (a perturbation / occlusion local explanation, computed offline).
     ├── app_pages/            one file per page
     ├── build/                offline scripts that produce dashboard/assets
     ├── assets/               dashboard table, contributions, evidence tables
+    ├── .env.example          template for the optional GEMINI_API_KEY
     └── .streamlit/config.toml  theme
 ```
 
@@ -191,7 +197,7 @@ pip install -r requirements.txt
 ```
 
 `requirements.txt` covers the notebooks and the dashboard. `dashboard/requirements.txt` is the smaller set needed
-to run the dashboard only (for example on Streamlit Community Cloud).
+to run the dashboard only.
 
 On Linux, plain `pip install torch` downloads the much larger CUDA build. Install the CPU build first with
 `pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`, then the rest of the requirements.
@@ -229,17 +235,18 @@ refit against the stored scores before using it.
 
 1. Optional, for Gemini explanations: copy `dashboard/.env.example` to `dashboard/.env` and set `GEMINI_API_KEY`.
    Without a key the dashboard uses its template explanation. **Never commit `.env`.**
-2. Start the app:
+2. Start the app (local only, at http://localhost:8501):
 
 ```powershell
 cd dashboard
 streamlit run main.py
 ```
 
-Auditor decisions are saved to `dashboard/assets/feedback.csv` (git-ignored). Gemini explanations are cached in
-`dashboard/assets/explanations.json` (git-ignored). Gemini only receives the structured evidence for one
-transaction; answers containing numbers not in the evidence or accusing words are rejected and replaced by the
-template.
+Auditor decisions are saved to `dashboard/assets/feedback.csv` (git-ignored). On the Transaction details page the
+written explanation is generated only when the auditor presses "Generate explanation with Gemini". Gemini only
+receives the structured evidence for that one transaction. If there is no key, the call fails, or the answer is cut
+off, contains numbers not in the evidence or uses accusing words, the template explanation is shown instead.
+Explanations are cached in `dashboard/assets/explanations.json` (git-ignored).
 
 ## Dashboard pages
 
@@ -247,13 +254,13 @@ The sidebar filters (date range, state, user type) apply to every page.
 
 | Group | Page | What it shows | Answers |
 |---|---|---|---|
-| Monitor | **Overview** | Headline numbers, alerts waiting for review, problem-statement cards, the Detect–Score–Explain–Act strip, risk tiers, weekly alerts, top 10 High alerts | All (signposting), Obj 3 |
-| Monitor | **Subsidy leakage** | RON95 vs BUDI95 price, subsidy per litre (pump price − RM1.99), subsidy value in alerts, quota use, station map, rules vs models | PS1, Obj 1 |
+| Monitor | **Overview** | Headline numbers, alerts waiting for review, problem-statement cards, the Detect–Score–Explain–Act strip, risk tiers, weekly alerts, top 10 High alerts, stations ranked by High-alert rate | All (signposting), Obj 3 |
+| Monitor | **Subsidy leakage** | RON95 vs BUDI95 price, subsidy per litre (market price − RM1.99), subsidy value in alerts, quota use, station map, alerts by state, rules vs models | PS1, Obj 1 |
 | Audit | **Alert queue** | Pending High alerts by priority, Medium watchlist, audited transactions and false-positive rate | PS3, Obj 3 |
 | Audit | **User profile** | Quota use against the cap, the user against all users and against the same user type, fills over time, stations, transactions | PS2 |
 | Audit | **Station profile** | Border flag, alert rate against other stations, flagged users and transactions | PS1 |
-| Audit | **Transaction details** (opened by clicking a transaction ID) | Receipt, what drove the score, rank per model, facts against all transactions and the same user type, CRS breakdown, written explanation, auditor decision | PS3, Obj 3 |
-| Evidence | **Models and CRS** | Pipeline and formula, performance, coverage by anomaly type, rules vs CRS, design choices, limitations | Obj 2, Obj 1 |
+| Audit | **Transaction details** (opened by clicking a transaction ID) | Receipt, what drove the score, rank per model, facts against all transactions and the same user type, CRS breakdown, written explanation (Gemini on request, template fallback), auditor decision | PS3, Obj 3 |
+| Evidence | **Models and CRS** | Pipeline and formula, performance on selection and test months, health checks, coverage by anomaly type, rules vs CRS, CRS design choices (model overlap, rule families, weight and alpha choice, leave one model out), limitations | Obj 2, Obj 1 |
 
 ## Large files (Git LFS)
 
