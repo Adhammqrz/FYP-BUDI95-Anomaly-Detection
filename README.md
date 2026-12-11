@@ -233,8 +233,27 @@ refit against the stored scores before using it.
 
 ## Running the dashboard
 
-1. Optional, for Gemini explanations: copy `dashboard/.env.example` to `dashboard/.env` and set `GEMINI_API_KEY`.
-   Without a key the dashboard uses its template explanation. **Never commit `.env`.**
+1. Optional, for Gemini explanations:
+   - Create a free API key in Google AI Studio (https://aistudio.google.com/apikey). 
+   - Copy the template and open the copy:
+
+     ```powershell
+     cd dashboard
+     copy .env.example .env
+     ```
+
+   - In `dashboard/.env`, replace the placeholder with your key, without quotes:
+
+     ```
+     GEMINI_API_KEY=AIza...
+     LLM_MODEL=gemini-3.5-flash
+     ```
+
+     `LLM_MODEL` must be a model your key can use (check the model list in AI Studio). `USER_SALT` is only used
+     when rebuilding the dashboard table, to hash user IDs.
+   - Restart the app after changing `.env`; it is read only at start-up.
+
+   Without a key the dashboard uses its template explanation. **Never commit `.env`** (it is git-ignored).
 2. Start the app (local only, at http://localhost:8501):
 
 ```powershell
@@ -282,8 +301,10 @@ model (top 1% alerts identical, scores within 3e-5 relative). The dashboard does
 - **Subsidy gap:** the dashboard shows the size of the incentive and the value at stake, not that a larger gap
   causes more abuse.
 - **Explanations:** contributions change one feature at a time, so feature interactions are not shown.
-- **Scope:** post-transaction audit only; nothing is blocked at the pump. Auditor decisions are stored but not yet
-  used to re-tune thresholds or weights.
+- **Scope:** post-transaction audit only; nothing is blocked at the pump.
+- **No human feedback loop:** auditor decisions (confirmed unusual, false positive or needs follow-up) are saved to
+  `feedback.csv` but are not fed back into the models. Thresholds, CRS weights and the models themselves stay as
+  trained until someone re-runs the notebooks. Using the decisions to re-tune or retrain the models is future work.
 
 ## Documentation
 
