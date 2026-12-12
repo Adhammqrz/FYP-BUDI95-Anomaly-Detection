@@ -5,9 +5,6 @@ Offline script. Writes the evidence tables for the "Models and CRS" page into da
 Label-based results are recomputed here from the saved scores and the labels, with the same
 label_metrics() as the notebooks (April = selection, May to July = test). Results that only exist as
 notebook outputs (health checks, leave-one-model-out, rule families) are copied in the tables below.
-
-Run from the dashboard folder:
-    python build/build_evidence.py
 """
 import sys
 import itertools

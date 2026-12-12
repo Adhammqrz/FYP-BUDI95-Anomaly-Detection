@@ -4,9 +4,6 @@ build/build_dashboard_table.py
 Offline script. Reads ../dataset and ../models and writes one masked, tiered table
 into dashboard/assets/. Labels are NOT copied into the table: the audit pages work
 from scores and evidence only, as a real auditor would.
-
-Run from the dashboard folder:
-    python build/build_dashboard_table.py
 """
 import sys, json, hashlib, datetime
 from pathlib import Path

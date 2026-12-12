@@ -7,12 +7,6 @@ re-scored by the three CRS models. Each model's raw score is put on a common sca
 1 = that model's top-1% threshold), so the drop does not saturate the way percentile ranks do at the top.
 The contribution is the CRS-weighted drop; its share is the contribution divided by the sum of positive
 contributions. One feature is changed at a time, so interactions between features are not shown.
-
-LOF is refitted from lof_config.json (faster than loading the 278 MB lof_final.joblib from Git LFS); it is
-deterministic, so the refit is checked against the stored scores before it is used.
-
-Run from the dashboard folder (after build_dashboard_table.py):
-    python build/build_contributions.py
 """
 import sys, json, time
 from pathlib import Path
